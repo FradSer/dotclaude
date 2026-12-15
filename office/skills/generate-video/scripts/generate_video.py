@@ -236,7 +236,7 @@ def main() -> int:
     args = ap.parse_args()
 
     key_var = "ATLASCLOUD_API_KEY" if args.provider == "atlas" else "ARK_API_KEY"
-    key_console = "https://www.atlascloud.ai/console" if args.provider == "atlas" else "https://console.volcengine.com/ark"
+    key_console = "https://www.atlascloud.ai/console?utm_source=github&utm_medium=link&utm_campaign=dotclaude" if args.provider == "atlas" else "https://console.volcengine.com/ark"
     try:
         api_key = resolve_secret(
             key_var,
