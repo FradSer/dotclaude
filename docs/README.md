@@ -1,6 +1,8 @@
 # Docs Index
 
-> docs/ 总索引，一行一文档。手工维护（原 docs-index.sh 已随 superpowers 退役）。
+> 这里保留可直接阅读的项目记忆和复盘，路径沿用 `docs/`。原 `docs-index.sh` 已退役，请手工维护下方索引。
+
+[目录约定的讨论](https://github.com/FradSer/dotclaude/issues/21) 记录了迁移到 `.superpowers/` 对已有链接和跨项目工作流的影响。
 
 | path | kind | status | summary | updated |
 |---|---|---|---|---|
