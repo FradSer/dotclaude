@@ -296,7 +296,9 @@ def pid_command_line(pid: int) -> str | None:
     """
     try:
         completed = subprocess.run(
-            ["ps", "-o", "command=", "-p", str(pid)],
+            # The worker id is the last argument. Request unlimited width even
+            # when CI pipes ps output through an 80-column terminal.
+            ["ps", "-ww", "-o", "command=", "-p", str(pid)],
             capture_output=True,
             text=True,
             timeout=5,

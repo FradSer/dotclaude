@@ -517,10 +517,13 @@ class WorkerLivenessTests(unittest.TestCase):
             self.assertIn("marking as failed", out)
             self.assertEqual(self.recorded_status(runs), "failed")
 
+    @mock.patch.dict(os.environ, {"COLUMNS": "80"})
     def test_live_pid_that_is_this_runs_worker_stays_running(self):
         with tempfile.TemporaryDirectory() as tmp:
-            # Shaped like the real worker argv: <python> ... <run_id>, and long-lived.
-            proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", self.RUN_ID])
+            # Reproduce the narrow ps output on CI, with the run id beyond column 80.
+            argv = [sys.executable, "-c", "import time; time.sleep(30)", "x" * 100, self.RUN_ID]
+            proc = subprocess.Popen(argv)
+            self.addCleanup(proc.wait, timeout=5)
             self.addCleanup(proc.terminate)
             self.assertIn(self.RUN_ID, mod.pid_command_line(proc.pid) or "")
             runs = self.make_run(tmp, pid=proc.pid)
